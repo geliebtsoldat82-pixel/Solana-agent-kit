@@ -1,0 +1,231 @@
+:root {
+  color-scheme: dark;
+  --bg: #12100e;
+  --bg-raise: #1c1814;
+  --line: #3a3128;
+  --ink: #f4ece3;
+  --muted: #b3a394;
+  --copper: #e2a15a;
+  --copper-ink: #2a1c0e;
+  --good: #9dcb86;
+  --bad: #e07a62;
+  --banner: #241c14;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, #2a2118 0%, transparent 55%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), "Source Sans 3", sans-serif;
+}
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+.shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 64px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: end;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--copper);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+h1, h2 {
+  font-family: var(--font-display), Fraunces, serif;
+  font-weight: 560;
+  margin: 0;
+}
+
+h1 { font-size: clamp(36px, 6vw, 56px); letter-spacing: -0.03em; }
+h2 { font-size: 26px; }
+
+.controls, .row, .pair, .segment {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.controls { align-items: center; }
+
+.segment {
+  padding: 3px;
+  border: 1px solid var(--line);
+  background: #171410;
+}
+
+.segment button, .ghost, .wallet, .primary {
+  border: 0;
+  cursor: pointer;
+}
+
+.segment button, .ghost, .wallet {
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 12px;
+}
+
+.segment button.on, .wallet {
+  background: #2a231c;
+  color: var(--ink);
+}
+
+.wallet { border: 1px solid var(--line); }
+
+.primary {
+  background: var(--copper);
+  color: var(--copper-ink);
+  padding: 10px 14px;
+  font-weight: 700;
+}
+
+.primary:disabled, .ghost:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.banner {
+  margin: 18px 0 8px;
+  padding: 12px 14px;
+  background: var(--banner);
+  border-left: 3px solid var(--copper);
+}
+
+.banner.live { border-left-color: var(--bad); }
+
+.status, .empty, .panel-head span, .holdings span, .queue span, .history span, .history em, .queue em {
+  color: var(--muted);
+}
+
+.status { min-height: 1.4em; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.panel {
+  background: color-mix(in srgb, var(--bg-raise) 92%, black);
+  border: 1px solid var(--line);
+  padding: 18px;
+}
+
+.panel.wide { grid-column: 1 / -1; }
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+
+.total {
+  font-family: var(--font-display), Fraunces, serif;
+  font-size: 34px;
+  margin: 0 0 12px;
+}
+
+.holdings, .queue, .history {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.holdings li, .queue li, .history li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.queue li, .history li { align-items: start; }
+
+.queue div, .history div {
+  display: grid;
+  gap: 3px;
+}
+
+.queue em, .history em { font-style: normal; }
+.ok { color: var(--good) !important; }
+.bad { color: var(--bad) !important; }
+
+.field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.field input, .field select {
+  width: 100%;
+  background: #14110e;
+  border: 1px solid var(--line);
+  padding: 10px 11px;
+  color: var(--ink);
+}
+
+.field input:focus, .field select:focus, button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 2px;
+}
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.ghost { border: 1px solid var(--line); }
+
+a { color: var(--copper); }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgb(8 6 5 / 72%);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.dialog {
+  width: min(520px, 100%);
+  background: #1a1612;
+  border: 1px solid var(--line);
+  padding: 20px;
+}
+
+.dialog ul { padding-left: 18px; color: var(--muted); }
+
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: start;
+  margin: 12px 0;
+}
+
+@media (max-width: 860px) {
+  .top, .grid, .pair { grid-template-columns: 1fr; display: grid; }
+  .controls { justify-content: start; }
+  h1 { font-size: 40px; }
+}
